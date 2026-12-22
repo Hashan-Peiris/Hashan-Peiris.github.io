@@ -40,7 +40,7 @@ const ContactSection = () => {
         </div>
 
         <a
-          href="https://hashan-peiris.github.io/assets/Hashan_Peiris_Resume.pdf"
+          href="/assets/Hashan_Peiris_Resume.pdf"
           target="_blank"
           rel="noopener noreferrer"
           className="inline-flex items-center gap-2 text-primary hover:underline"

@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { ChevronLeft, Calendar, Clock } from 'lucide-react';
 import { getBlogBySlug } from '@/data/blogs';
@@ -9,8 +10,12 @@ const BlogPost = () => {
   const blog = slug ? getBlogBySlug(slug) : undefined;
 
   const goBackToBlogs = () => {
-    navigate('/', { state: { tab: 'personal', section: 'blogs' } });
+    navigate('/#blogs', { replace: true });
   };
+
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }, [slug]);
 
   if (!blog) {
     return (
@@ -38,7 +43,7 @@ const BlogPost = () => {
       if (listItems.length > 0 && listType) {
         const ListTag = listType;
         elements.push(
-          <ListTag key={elements.length} className={listType === 'ul' ? 'list-disc pl-6 space-y-2 my-4' : 'list-decimal pl-6 space-y-2 my-4'}>
+          <ListTag key={`list-${elements.length}`} className={listType === 'ul' ? 'list-disc pl-6 space-y-2 my-4' : 'list-decimal pl-6 space-y-2 my-4'}>
             {listItems.map((item, i) => (
               <li key={i} className="text-muted-foreground">{renderInlineFormatting(item)}</li>
             ))}
@@ -50,10 +55,8 @@ const BlogPost = () => {
     };
 
     const renderInlineFormatting = (text: string) => {
-      // Handle bold text - only processes static content from blogs.ts
-      // Note: If user-generated content is added in future, use react-markdown with DOMPurify
-      const sanitizedText = text.replace(/[<>]/g, ''); // Basic XSS prevention
-      const parts = sanitizedText.split(/(\*\*[^*]+\*\*)/g);
+      // React escapes text nodes, preserving comparison operators in scientific prose.
+      const parts = text.split(/(\*\*[^*]+\*\*)/g);
       return parts.map((part, i) => {
         if (part.startsWith('**') && part.endsWith('**')) {
           return <strong key={i} className="text-foreground font-semibold">{part.slice(2, -2)}</strong>;
@@ -160,7 +163,8 @@ const BlogPost = () => {
         <div className="flex flex-wrap items-center gap-4 text-sm text-muted-foreground mb-6">
           <div className="flex items-center gap-2">
             <Calendar size={14} />
-            <span>{new Date(blog.date).toLocaleDateString('en-US', { 
+            <span>{new Date(blog.date).toLocaleDateString('en-US', {
+              timeZone: 'UTC',
               month: 'long', 
               day: 'numeric', 
               year: 'numeric' 

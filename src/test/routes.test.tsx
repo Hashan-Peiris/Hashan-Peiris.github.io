@@ -32,3 +32,36 @@ it("shows the missing-page view for an unknown route", () => {
     log.mockRestore();
   }
 });
+
+it("keeps inactive navigation out of the tab order and links to the selected section", () => {
+  window.history.replaceState(null, "", "/");
+  render(<App />);
+  expect(screen.queryByRole("button", { name: "About" })).toBeNull();
+  expect(screen.queryByRole("main")).toBeNull();
+  fireEvent.click(screen.getByRole("button", { name: "Research" }));
+  fireEvent.click(screen.getByRole("button", { name: "Projects" }));
+  expect(window.location.hash).toBe("#projects");
+  expect(screen.getByRole("button", { name: "Projects" })).toHaveAttribute("aria-current", "location");
+});
+
+it("returns to the blog list and preserves the publication date", () => {
+  window.history.replaceState(null, "", "/blog/" + blogs[0].slug);
+  render(<App />);
+  expect(screen.getByText("January 15, 2024")).toBeInTheDocument();
+  fireEvent.click(screen.getByRole("button", { name: "Back to blogs" }));
+  expect(window.location.hash).toBe("#blogs");
+  expect(screen.getByText("Jan 15, 2024")).toBeVisible();
+});
+
+it("opens a gallery deep link and navigates photos with the keyboard", () => {
+  window.history.replaceState(null, "", "/#photos");
+  render(<App />);
+  fireEvent.click(screen.getByRole("button", { name: "View Conference presentation" }));
+  const dialog = screen.getByRole("dialog", { name: "Conference presentation" });
+  fireEvent.keyDown(dialog, { key: "ArrowLeft" });
+  expect(dialog).toHaveAccessibleName("Science visualization");
+  fireEvent.click(screen.getByRole("button", { name: "Next photo" }));
+  expect(dialog).toHaveAccessibleName("Conference presentation");
+  fireEvent.click(screen.getByRole("button", { name: "Close" }));
+  expect(screen.queryByRole("dialog")).toBeNull();
+});

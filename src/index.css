@@ -214,7 +214,7 @@
 /* Section styles */
 @layer components {
   .section-container {
-    @apply relative z-10 max-w-6xl mx-auto px-6 py-20;
+    @apply relative z-10 max-w-6xl mx-auto px-6 py-20 scroll-mt-16 lg:scroll-mt-4;
   }
 
   .section-title {
@@ -263,11 +263,11 @@
   }
 
   .lightbox-overlay {
-    @apply fixed inset-0 z-[100] bg-background/95 backdrop-blur-xl flex items-center justify-center;
+    @apply relative bg-background/95 backdrop-blur-xl flex items-center justify-center;
   }
 
   .lightbox-image {
-    @apply max-w-[90vw] max-h-[90vh] object-contain rounded-lg;
+    @apply max-w-[90vw] max-h-[65dvh] object-contain rounded-lg;
   }
 }
 
@@ -340,4 +340,8 @@
 
 ::-webkit-scrollbar-thumb:hover {
   background: hsl(var(--muted-foreground));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
 }

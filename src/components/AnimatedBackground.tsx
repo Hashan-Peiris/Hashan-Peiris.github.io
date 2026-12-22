@@ -77,6 +77,7 @@ const AnimatedBackground = () => {
       ctx.stroke();
     };
 
+    let frame: number;
     const animate = () => {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
 
@@ -135,12 +136,13 @@ const AnimatedBackground = () => {
         });
       });
 
-      requestAnimationFrame(animate);
+      frame = requestAnimationFrame(animate);
     };
 
     animate();
 
     return () => {
+      cancelAnimationFrame(frame);
       window.removeEventListener('resize', resizeCanvas);
     };
   }, []);
