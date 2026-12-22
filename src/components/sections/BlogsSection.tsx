@@ -25,7 +25,8 @@ const BlogsSection = () => {
           >
             <div className="flex items-center gap-2 text-xs text-muted-foreground mb-3">
               <Calendar size={12} />
-              <span>{new Date(blog.date).toLocaleDateString('en-US', { 
+              <span>{new Date(blog.date).toLocaleDateString('en-US', {
+                timeZone: 'UTC',
                 month: 'short', 
                 day: 'numeric', 
                 year: 'numeric' 

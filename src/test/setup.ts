@@ -13,3 +13,6 @@ Object.defineProperty(window, "matchMedia", {
     dispatchEvent: () => {},
   }),
 });
+
+window.scrollTo = () => {};
+Element.prototype.scrollIntoView = () => {};

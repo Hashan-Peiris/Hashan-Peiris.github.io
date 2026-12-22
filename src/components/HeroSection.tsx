@@ -1,14 +1,12 @@
 import { Download, Mail, Linkedin, Github } from 'lucide-react';
 
 interface HeroSectionProps {
-  activeTab: 'research' | 'personal';
-  setActiveTab: (tab: 'research' | 'personal') => void;
   hasSelectedTab: boolean;
 }
 
-const HeroSection = ({ activeTab, setActiveTab, hasSelectedTab }: HeroSectionProps) => {
+const HeroSection = ({ hasSelectedTab }: HeroSectionProps) => {
   return (
-    <section className="relative z-10 min-h-screen flex items-center pt-20">
+    <section className="relative z-10 min-h-screen flex items-center pt-20 md:pt-36 lg:pt-20 pb-8">
       <div className="max-w-6xl mx-auto px-6 w-full">
         <div className="grid md:grid-cols-2 gap-12 items-center">
           {/* Left: Text Content */}
@@ -29,7 +27,7 @@ const HeroSection = ({ activeTab, setActiveTab, hasSelectedTab }: HeroSectionPro
             {/* CTA Buttons */}
             <div className="flex flex-wrap gap-4 mb-8">
               <a
-                href="https://hashan-peiris.github.io/assets/Hashan_Peiris_Resume.pdf"
+                href="/assets/Hashan_Peiris_Resume.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center gap-2 px-6 py-3 bg-primary text-primary-foreground rounded-full font-medium hover:bg-primary/90 transition-all hover:scale-105"
@@ -79,9 +77,9 @@ const HeroSection = ({ activeTab, setActiveTab, hasSelectedTab }: HeroSectionPro
               </div>
               
               {/* Profile image */}
-              <div className="relative w-72 h-72 md:w-80 md:h-80 rounded-full overflow-hidden border-4 border-primary/30 shadow-2xl shadow-primary/20">
+              <div className="relative w-64 h-64 sm:w-72 sm:h-72 md:w-80 md:h-80 rounded-full overflow-hidden border-4 border-primary/30 shadow-2xl shadow-primary/20">
                 <img
-                  src="https://hashan-peiris.github.io/assets/images/Hashan-Peiris.jpg"
+                  src="/assets/images/Hashan-Peiris.jpg"
                   alt="Hashan C. Peiris"
                   className="w-full h-full object-cover"
                 />
