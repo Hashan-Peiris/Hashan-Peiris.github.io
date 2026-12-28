@@ -1,7 +1,14 @@
 import { useState } from 'react';
-import { FolderOpen } from 'lucide-react';
+import { ArrowRight, FolderOpen } from 'lucide-react';
 
 const projects = [
+  {
+    title: 'Crystal Keys',
+    description: 'Adjust one mass in a chain of eight. Watch each vibration mode and listen for the biggest change in pitch.',
+    category: 'Interactive Demos',
+    tags: ['Lattice Dynamics', 'Normal Modes', 'Web Audio'],
+    href: '/demos/crystal-keys/',
+  },
   {
     title: 'NMC-811 Cathode Interface Modeling',
     description: 'Modeled chemical activity on Ni/Co-rich interfaces of NMC-811 cathodes using DFT and AIMD simulations. Research published in Cell Reports Physical Science.',
@@ -103,6 +110,16 @@ const ProjectsSection = () => {
                 <span key={tag} className="pub-tag">{tag}</span>
               ))}
             </div>
+
+            {project.href && (
+              <a
+                href={project.href}
+                className="mt-4 inline-flex items-center gap-1 rounded-sm py-1 text-sm font-medium text-primary hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+              >
+                Open demo<span className="sr-only"> for {project.title}</span>
+                <ArrowRight size={14} aria-hidden="true" />
+              </a>
+            )}
           </div>
         ))}
       </div>
