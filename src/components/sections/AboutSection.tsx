@@ -8,10 +8,10 @@ const skills = {
 
 const education = [
   {
-    degree: 'Ph.D. Candidate, Materials Science & Engineering',
+    degree: 'Ph.D., Materials Science & Engineering',
     institution: 'Binghamton University (SUNY)',
     details: 'GPA: 3.8',
-    date: 'Expected Spring 2026',
+    date: 'Defended Mar 2026',
   },
   {
     degree: 'MBA',

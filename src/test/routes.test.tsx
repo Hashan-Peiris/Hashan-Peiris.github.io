@@ -5,6 +5,17 @@ import { blogs } from "@/data/blogs";
 
 vi.mock("@/components/AnimatedBackground", () => ({ default: () => null }));
 
+it("opens the research timeline with the current Hopkins appointment first", () => {
+  window.history.replaceState(null, "", "/#experience");
+  render(<App />);
+  const first = document.querySelector("#experience .timeline-item");
+  expect(first).toHaveTextContent("Postdoctoral Fellow");
+  expect(first).toHaveTextContent("Johns Hopkins University");
+  expect(first).toHaveTextContent("Mar 2026 – Present");
+  expect(screen.getByText("Dec 2022 – Mar 2026")).toBeInTheDocument();
+  expect(screen.getByText("Defended Mar 2026")).toBeInTheDocument();
+});
+
 it("opens a blog from the homepage", () => {
   window.history.replaceState(null, "", "/");
   render(<App />);

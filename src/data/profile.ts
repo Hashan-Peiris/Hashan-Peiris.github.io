@@ -42,8 +42,8 @@ Adept at leading interdisciplinary projects, driving innovation, and achieving m
   education: [
     {
       institution: "Binghamton University (SUNY)",
-      degree: "Ph.D. Candidate, Materials Science & Engineering",
-      year: "Expected Spring 2026",
+      degree: "Ph.D., Materials Science & Engineering",
+      year: "Defended Mar 2026",
       details: "GPA: 3.8",
     },
     {

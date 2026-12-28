@@ -7,6 +7,15 @@ import { blogs } from "./src/data/blogs";
 // For https://<username>.github.io/ (user site), base should be "/"
 export default defineConfig(({ mode }) => ({
   base: "/",
+  build: {
+    rollupOptions: {
+      input: {
+        main: path.resolve(__dirname, "index.html"),
+        calculation: path.resolve(__dirname, "demos/one-more-calculation/index.html"),
+        crystal: path.resolve(__dirname, "demos/crystal-keys/index.html"),
+      },
+    },
+  },
   server: {
     host: "::",
     port: 8080,

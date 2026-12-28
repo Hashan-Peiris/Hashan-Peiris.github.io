@@ -1,0 +1,51 @@
+/* The demo pages share the portfolio's tokens, typography and background. */
+.demo :is(a, button, input, summary, select):focus-visible {
+  @apply outline outline-2 outline-primary outline-offset-4;
+}
+
+.demo-panel {
+  @apply rounded-xl border border-border bg-card/70 p-4 backdrop-blur-sm sm:p-7;
+}
+
+.demo-action, .demo-alt {
+  @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium transition-colors;
+}
+
+.demo-action {
+  @apply bg-primary text-primary-foreground hover:bg-primary/90;
+}
+
+.demo-alt {
+  @apply bg-secondary text-secondary-foreground hover:bg-secondary/70;
+}
+
+.demo-explainer {
+  @apply mt-5 text-sm leading-relaxed text-foreground/80;
+}
+
+.demo-explainer summary {
+  @apply cursor-pointer py-2 font-medium text-primary hover:underline;
+}
+
+.demo-explainer table {
+  @apply mt-4 w-full text-right text-sm tabular-nums;
+}
+
+.demo-explainer :is(td, th) {
+  @apply border-b border-border py-2;
+}
+
+.demo-explainer th {
+  @apply font-medium text-foreground;
+}
+
+.demo-explainer tr > :first-child {
+  @apply text-left;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .demo *, .demo *::before, .demo *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
