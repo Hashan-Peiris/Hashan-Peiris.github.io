@@ -45,6 +45,13 @@ const projects = [
     tags: ['Scientific ML', 'DFT', 'Model Validation'],
     href: '/demos/one-more-calculation/',
   },
+  {
+    title: 'Crystal Keys',
+    description: 'Change one mass in a chain of eight linked by springs. Watch each vibration mode and compare the notes by ear to find the pitch that shifts the most.',
+    category: 'Interactive Demos',
+    tags: ['Lattice Dynamics', 'Normal Modes', 'Audio'],
+    href: '/demos/crystal-keys/',
+  },
 ];
 
 const categories = ['All', ...Array.from(new Set(projects.map(p => p.category)))];

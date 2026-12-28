@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Crystal Keys · A chain of eight masses</title>
+<style>
+:root{--ink:#142f39;--cream:#faf8f0;--muted:#455e65;--rust:#974525;--green:#196155}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.45 "Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(920px,93%);margin:0 auto 36px}
+header,.controls,.row,.prompt,.keytop,.playline,.legend{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header{border-top:6px solid var(--ink);padding:20px 0 10px;color:var(--muted);font-size:14px}
+header a{color:var(--green);font-weight:600;text-underline-offset:3px;padding:4px 0}
+.label,.smallcaps{font-weight:700;text-transform:uppercase;letter-spacing:.12em;font-size:11.5px}
+.label{color:var(--rust)}header span:last-child{font-size:13px}
+h1,h2,p{margin:0}
+h1{font:normal clamp(45px,6.5vw,70px)/1.03 Georgia,serif;letter-spacing:-.047em;margin:6px 0 12px}
+h2{font-size:19px}p{max-width:820px}
+.lead{font-size:18px;margin-bottom:18px}
+button,select,input{cursor:pointer}
+button,select{font:600 15px/1.35 "Segoe UI",system-ui,sans-serif;border-radius:5px;border:1px solid #7c948f;background:#fffefb;color:var(--ink);padding:10px 13px}
+button:hover{background:#edf2ec}button:disabled{opacity:.56;cursor:default}
+a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #b54a24;outline-offset:3px}
+.stage{background:#102e3a;border-radius:7px;padding:18px 21px;color:#f7f8e9;margin-top:18px}
+.stage .smallcaps{color:#badacf}.stage svg{display:block;width:100%;height:auto;min-height:88px}
+.legend{font-size:14px;gap:6px 14px;justify-content:start;color:#c8dcda}.legend b{color:#ffd195}
+#now{color:#ffcf93;font-size:14px}
+.controls{margin:17px 0 20px;justify-content:flex-start;gap:12px 22px}
+.mass{display:flex;flex-direction:column;min-width:170px;flex:1;gap:3px}
+label{font-weight:600;font-size:15px}select{margin-left:7px}
+input[type=range]{width:100%;margin:0;accent-color:var(--green);height:25px}#massValue{font-weight:700;color:var(--rust)}
+.keytop{margin-top:12px;border-top:1px solid #b8c7be;padding-top:15px}
+.hint{font-size:14px;color:var(--muted)}
+#keyboard{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;margin:11px 0 13px}
+.key{min-width:0;text-align:left;padding:10px 8px;display:flex;flex-direction:column;align-items:stretch;gap:6px;font-size:14px}
+.key[aria-pressed=true]{background:#16483f;color:#fff;border-color:#16483f}
+.key b{font-weight:650}.key span{font-size:13px;font-weight:400}
+.key .bars{display:flex;align-items:flex-start;flex-direction:column;gap:4px;height:11px}
+.bars i{display:block;height:4px;background:#537a81}.bars i+i{background:#b85427}
+.key[aria-pressed=true] i{background:#acd4db}.key[aria-pressed=true] i+i{background:#ffd199}
+.prompt{gap:6px 15px;background:#e3ece4;padding:13px 15px;border-radius:5px}
+#change{font-weight:700;color:#7c371d}
+.playline{margin:15px 0;justify-content:flex-start;gap:9px}
+.playline #pair{color:white;background:#175b4f;border-color:#175b4f}
+.playline #pair:hover{background:#103f39}
+#failure{font-size:14px;color:#943714}
+details{border-top:1px solid #aec1bc;padding:14px 0;font-size:15px}
+summary{font-weight:650;cursor:pointer;line-height:1.4;color:#234d49}
+details p{margin:10px 0}
+table{font-size:14px;border-collapse:collapse;width:100%;max-width:540px}
+th,td{padding:5px 5px 5px 0;border-bottom:1px solid #c5cfca;text-align:right}th:first-child,td:first-child{text-align:left}
+@media(max-width:740px){#keyboard{grid-template-columns:repeat(4,minmax(0,1fr))}.key{font-size:14px;gap:4px}.mass{flex-basis:100%;order:-1}.lead{font-size:16px}.stage{padding:14px 12px}.legend{font-size:13px;display:block}.legend span{display:block}.keytop{gap:4px}.keytop .hint{font-size:13px}.playline button,button,select,input[type=range]{min-height:44px}.controls{justify-content:space-between;gap:8px}button,select{font-size:14px;padding:9px}header{padding:12px 0 8px;gap:6px}.prompt{font-size:15px}.stage .row{gap:6px}.key .note{font-size:12px}}
+@media(max-width:380px){.key{padding:9px 4px}.key .note{font-size:11px}.playline{gap:6px}table{font-size:12px}}
+</style>
+</head>
+<body>
+<main>
+<header><a href="/#projects"><span aria-hidden="true">←</span> Back to Projects</a><span class="label">Materials science · 02</span><span>Physics of sound · Interactive model</span></header>
+<h1>Crystal Keys</h1>
+<p class="lead">Eight identical masses, nine springs, two fixed walls. Make one mass heavier. Which of the eight notes changes the most?</p>
+<noscript>Enable JavaScript to play this instrument.</noscript>
+<div class="stage">
+<div class="row"><span id="modeLabel" class="smallcaps">Mode 1 · Changed chain</span><span id="now" role="status">Ready to play</span></div>
+<svg xmlns="http://www.w3.org/2000/svg" id="chain" viewBox="0 0 900 137" role="img" aria-label="Eight masses joined by springs between two fixed walls"></svg>
+<div class="legend"><span id="desc">The amber mass is the one you control.</span><span>Motion is slowed for viewing.</span></div>
+</div>
+<div class="controls">
+<label>Site <select id="site" aria-label="Site to change">
+<option>1</option><option>2</option><option>3</option><option selected>4</option><option>5</option><option>6</option><option>7</option><option>8</option>
+</select></label>
+<label class="mass"><span>Mass relative to the others &nbsp; <output id="massValue" for="mass">3.0×</output></span><input id="mass" type="range" value="3" min=".5" max="5" step=".5"></label>
+<button id="uniform" type="button">Make all equal</button>
+</div>
+<div class="keytop"><h2>Choose a mode</h2><span class="hint">Upper bar · original pitch &nbsp; / &nbsp; Lower bar · changed pitch</span></div>
+<div id="keyboard" role="group" aria-label="Modes ordered by pitch"></div>
+<div class="prompt" aria-live="polite"><strong id="compare"></strong><span id="change"></span></div>
+<div class="playline">
+<button id="pair" type="button">▶ Play the pair</button>
+<button id="run" type="button">Play both scales</button>
+<button id="silent" type="button">Show motion</button>
+<button id="stop" type="button" disabled>Stop</button>
+</div>
+<div id="failure" role="alert"></div>
+<p class="hint" style="margin-bottom:14px">Listen for the original first, then your version. Try moving the heavier mass from the center to the end. Compare modes 1 and 3, or set the mass to 1× to make each pair identical.</p>
+<details>
+<summary>How the pitches are calculated</summary>
+<p>This is an ideal one-dimensional harmonic chain. Each mass moves along the chain. Both ends are attached to rigid walls. The stiffness matrix K has 2 on its diagonal and −1 on the two neighboring diagonals. The diagonal matrix M holds the eight masses.</p>
+<p>The page diagonalizes M<sup>−½</sup> K M<sup>−½</sup>. The square roots of its eigenvalues are reduced angular frequencies. All pitches use the same scale factor, chosen so the original lowest mode sounds at 110 Hz. The table gives the reduced values and the audible mapping. The tones are pure sine waves.</p>
+<table><thead><tr><th>Mode</th><th>Original ω</th><th>Changed ω</th><th>Changed Hz</th></tr></thead><tbody id="numbers"></tbody></table>
+<p>The shapes use the corresponding physical displacement vectors, scaled for visibility. A still frame shows peak displacement. During playback, visual frequencies are 1/250 of the audio frequencies. Reduced-motion preferences keep the view still unless you explicitly choose “Show motion.”</p>
+<p>This is a teaching model. It does not predict measured frequencies of a particular crystal. The order follows pitch and does not track a mode by its shape as the mass changes.</p>
+</details>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), N=8, index=Array.from({length:N},(_,i)=>i);
+const fixed=(n,p=1)=>n.toFixed(p);
+function solve(site,mass) {
+  const m=index.map(i=>i===site?mass:1);
+  const a=index.map(i=>index.map(j=>(i===j?2:Math.abs(i-j)===1?-1:0)/Math.sqrt(m[i]*m[j])));
+  const v=index.map(i=>index.map(j=>Number(i===j)));
+  for (let n=0;n<300;n++) {
+    let p=0,q=1,max=0;
+    for(let i=0;i<N;i++)for(let j=i+1;j<N;j++)if(Math.abs(a[i][j])>max){p=i;q=j;max=Math.abs(a[i][j])}
+    if (max<1e-13)break;
+    const angle=.5*Math.atan2(2*a[p][q],a[q][q]-a[p][p]);
+    const c=Math.cos(angle),s=Math.sin(angle);
+    const pp=a[p][p],qq=a[q][q],pq=a[p][q];
+    for(let i=0;i<N;i++){
+      if(i!==p&&i!==q){
+        const ip=a[i][p],iq=a[i][q];
+        a[i][p]=a[p][i]=c*ip-s*iq;
+        a[i][q]=a[q][i]=s*ip+c*iq;
+      }
+      const vp=v[i][p],vq=v[i][q];
+      v[i][p]=c*vp-s*vq;v[i][q]=s*vp+c*vq;
+    }
+    a[p][p]=c*c*pp+s*s*qq-2*s*c*pq;
+    a[q][q]=s*s*pp+c*c*qq+2*s*c*pq;
+    a[p][q]=a[q][p]=0;
+  }
+  return index.map(i=>{
+    const w=Math.sqrt(a[i][i]);
+    const b=index.map(j=>v[j][i]/Math.sqrt(m[j]));
+    const norm=Math.max(...b.map(Math.abs))*Math.sign(b[0]||1);
+    return {w,shape:b.map(x=>x/norm)};
+  }).sort((x,y)=>x.w-y.w);
+}
+const base=solve(-1,1), hz=u=>110*u.w/base[0].w;
+let modes,mode=0,site=3,mass=3,ctx,token=0,frame=0,voices=[],motionOff=window.matchMedia('(prefers-reduced-motion: reduce)');
+function svg(type,attrs,txt){
+  const n=document.createElementNS('http://www.w3.org/2000/svg',type);
+  Object.entries(attrs).forEach(([k,v])=>n.setAttribute(k,v));
+  if(txt!=null)n.textContent=txt;
+  $('chain').appendChild(n);return n;
+}
+const x0=i=>45+90*i;
+for (const x of [45,855])svg('path',{d:'M'+x+' 28v77',stroke:'#bad0cc','stroke-width':7});
+const springs=Array.from({length:9},()=>svg('path',{stroke:'#93bcb6','stroke-width':2.7,fill:'none','stroke-linejoin':'round'}));
+const nodes=index.map(i=>{
+  const x=x0(i+1);
+  svg('path',{d:'M'+x+' 24v85',stroke:'#50817d','stroke-dasharray':'4 4','stroke-width':1.6});
+  const dot=svg('circle',{cy:66});
+  return dot;
+});
+function draw(shift,which=mode,unit=false) {
+  const chain=unit?base:modes;
+  const x=[45,...chain[which].shape.map((b,i)=>x0(i+1)+b*18*shift),855];
+  springs.forEach((s,i)=>{
+    const a=x[i],d=(x[i+1]-a)/12;
+    let line='M'+a+' 66';
+    for(let k=1;k<12;k++)line+='L'+(a+d*k)+' '+(k===1||k===11?66:k%2?57:75);
+    s.setAttribute('d',line+'L'+x[i+1]+' 66');
+  });
+  nodes.forEach((dot,i)=>{
+    dot.setAttribute('cx',x[i+1]);
+    dot.setAttribute('fill',i===site&&!unit?'#ffc57c':'#b7e1cd');
+    dot.setAttribute('r',i===site&&!unit?14*Math.cbrt(mass):14);
+  });
+}
+const keys=index.map(i=>{
+  const b=document.createElement('button');b.type='button';b.className='key';
+  b.innerHTML='<b>Mode '+(i+1)+'</b><span class="bars" aria-hidden="true"><i></i><i></i></span><span class="note"></span>';
+  b.onclick=()=>{halt();mode=i;render()};
+  $('keyboard').appendChild(b);
+  return b;
+});
+function title(i,unit){
+  $('modeLabel').textContent='Mode '+(i+1)+' · '+(unit?'Original chain':'Changed chain');
+  $('desc').textContent=unit?'All eight masses are equal.':'Amber site '+(site+1)+' has '+fixed(mass)+'× the standard mass.';
+  $('chain').setAttribute('aria-label',$('modeLabel').textContent+'. '+$('desc').textContent);
+}
+function render(){
+  title(mode,false);
+  const a=hz(base[mode]),b=hz(modes[mode]),diff=(b/a-1)*100;
+  $('compare').textContent='Mode '+(mode+1)+' · '+fixed(a)+' Hz → '+fixed(b)+' Hz';
+  $('change').textContent=Math.abs(diff)<.00001?'Same pitch':fixed(Math.abs(diff),2)+'% '+(diff>0?'higher':'lower');
+  $('massValue').textContent=fixed(mass)+'×';
+  $('mass').setAttribute('aria-valuetext',fixed(mass)+' times the standard mass');
+  $('numbers').replaceChildren();
+  keys.forEach((key,i)=>{
+    key.setAttribute('aria-pressed',String(i===mode));
+    const one=hz(base[i]),two=hz(modes[i]);
+    const bars=key.querySelectorAll('i');
+    bars[0].style.width=one/9+'%';bars[1].style.width=two/9+'%';
+    key.querySelector('.note').textContent=fixed(two)+' Hz';
+    const row=$('numbers').insertRow();
+    [i+1,fixed(base[i].w,4),fixed(modes[i].w,4),fixed(two)].forEach(x=>{row.insertCell().textContent=x});
+  });
+  draw(1);
+}
+function halt(){
+  token++;cancelAnimationFrame(frame);
+  if(ctx)for(const [osc,gain] of voices){
+    const t=ctx.currentTime;
+    gain.gain.cancelScheduledValues(t);
+    gain.gain.setTargetAtTime(0,t,.008);
+    try{osc.stop(t+.035)}catch{}
+  }
+  voices=[];$('stop').disabled=true;$('now').textContent='Ready to play';$('failure').textContent='';
+  if(modes){title(mode,false);draw(1)}
+}
+function recalculate(){halt();site=Number($('site').value)-1;mass=Number($('mass').value);modes=solve(site,mass);render()}
+$('site').onchange=recalculate;$('mass').oninput=recalculate;
+$('uniform').onclick=()=>{$('mass').value=1;recalculate()};
+async function play(kind) {
+  halt();
+  const playing=token, audible=kind!=='silent', scale=kind==='scale', unitCount=scale?8:1;
+  const span=scale ? .48 : audible ? 1.8 : 5, offsets=audible?[0,unitCount*span+.28]:[0];
+  $('stop').disabled=false;
+  try{
+    if(audible){
+      if(!ctx)ctx=new (window.AudioContext||window.webkitAudioContext)();
+      if(ctx.state!=='running')await ctx.resume();
+    }
+    if(playing!==token)return;
+    const clock=audible?()=>ctx.currentTime:()=>performance.now()/1000;
+    const start=clock()+.04;
+    const events=offsets.flatMap((dt,j)=>Array.from({length:unitCount},(_,k)=>{
+      const id=scale?k:mode,unit=audible&&j===0;
+      const freq=hz((unit?base:modes)[id]), t=start+dt+k*span;
+      if(audible){
+        const osc=ctx.createOscillator(),gain=ctx.createGain();
+        osc.frequency.value=freq;
+        gain.gain.setValueAtTime(0,t);
+        gain.gain.linearRampToValueAtTime(.07,t+.025);
+        gain.gain.setValueAtTime(.07,t+span*.7);
+        gain.gain.linearRampToValueAtTime(0,t+span-.025);
+        osc.connect(gain);gain.connect(ctx.destination);
+        osc.onended=()=>{osc.disconnect();gain.disconnect()};
+        osc.start(t);osc.stop(t+span);voices.push([osc,gain]);
+      }
+      return {t,id,unit,freq};
+    }));
+    let prior=null;
+    const tick=()=>{
+      if(playing!==token)return;
+      const clockTime=clock();
+      if(clockTime>=events.at(-1).t+span){halt();return}
+      const active=events.find(e=>clockTime>=e.t&&clockTime<e.t+span);
+      if(active) {
+        if(prior!==active) {
+          prior=active;title(active.id,active.unit);
+          $('now').textContent=fixed(active.freq)+' Hz'+(audible?'':' · Silent');
+        }
+        const phase=(clockTime-active.t)*2*Math.PI*active.freq/250;
+        draw(audible&&motionOff.matches?1:Math.cos(phase),active.id,active.unit);
+      }
+      frame=requestAnimationFrame(tick);
+    };
+    tick();
+  }catch{halt();$('failure').textContent='Audio is unavailable in this browser. You can still compare the numbers and use Show motion.'}
+}
+$('pair').onclick=()=>play('pair');$('run').onclick=()=>play('scale');$('silent').onclick=()=>play('silent');$('stop').onclick=halt;
+document.addEventListener('visibilitychange',()=>{if(document.hidden)halt()});window.addEventListener('pagehide',halt);
+recalculate();
+</script>
+</body>
+</html>
