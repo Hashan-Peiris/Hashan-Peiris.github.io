@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { FolderOpen } from 'lucide-react';
+import { ArrowRight, FolderOpen } from 'lucide-react';
 
 const projects = [
   {
@@ -37,6 +37,13 @@ const projects = [
     description: 'Developed a predictive model for API 5L Grade B steel degradation in wet sour environments using SEM/EDS analysis.',
     category: 'Failure Analysis',
     tags: ['Corrosion', 'Steel', 'SEM', 'Prediction'],
+  },
+  {
+    title: 'One More Calculation',
+    description: 'Use one simulated DFT calculation to pick the lowest-energy structure. See why two models with the same average error rank the synthetic data differently.',
+    category: 'Interactive Demos',
+    tags: ['Scientific ML', 'DFT', 'Model Validation'],
+    href: '/demos/one-more-calculation/',
   },
 ];
 
@@ -103,6 +110,16 @@ const ProjectsSection = () => {
                 <span key={tag} className="pub-tag">{tag}</span>
               ))}
             </div>
+
+            {project.href && (
+              <a
+                href={project.href}
+                aria-label={`Open demo: ${project.title}`}
+                className="mt-4 inline-flex items-center gap-1 rounded-sm text-sm font-medium text-primary hover:underline focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+              >
+                Open demo <ArrowRight size={14} aria-hidden="true" />
+              </a>
+            )}
           </div>
         ))}
       </div>
