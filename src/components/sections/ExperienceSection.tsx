@@ -1,60 +1,5 @@
 import { Briefcase, MapPin } from 'lucide-react';
-
-const experiences = [
-  {
-    title: 'Graduate Research Assistant',
-    company: 'Binghamton University',
-    location: 'NY, USA',
-    period: 'Dec 2022 – Present',
-    responsibilities: [
-      'Modeled chemical activity on Ni/Co-rich interfaces of NMC-811 cathodes using DFT and AIMD simulations',
-      'Studied solvation shell dynamics of Li/Ca salts in electrolytes using DFT/AIMD models',
-      'Investigated thermo-mechanical stability of Sn-based soldering alloys using DFT/ML approaches',
-    ],
-  },
-  {
-    title: 'Graduate Teaching Assistant',
-    company: 'Binghamton University',
-    location: 'NY, USA',
-    period: 'Jan 2020 – Dec 2022',
-    responsibilities: [
-      'Delivered laboratory and discussion-based teaching sessions for PHYS 121/122/131/132',
-      'Served as Computational TA providing technical support in PHYS 568',
-      'Managed experiments and supported student learning',
-    ],
-  },
-  {
-    title: 'API Certified Inspector (Consultant)',
-    company: 'Chevron Lubricants',
-    location: 'Sri Lanka',
-    period: 'Mar – Jun 2019',
-    responsibilities: [
-      'Conducted certified inspections of Pressure Safety Valves (PSVs) and Pressure Relief Valves (PRVs)',
-      'Supervised establishment of maintenance SOPs for API 510 compliance',
-      'Advised on maintenance and testing protocols',
-    ],
-  },
-  {
-    title: 'Graduate Research/Teaching Assistant',
-    company: 'University of Moratuwa',
-    location: 'Sri Lanka',
-    period: 'Jan 2019 – Dec 2019',
-    responsibilities: [
-      'Modeled molecular behavior of glass-metal specimens using LAMMPS and VMD',
-      'Performed AFM pico-indentation experiments to verify computational models',
-    ],
-  },
-  {
-    title: 'Trainee Engineer',
-    company: 'Camso Loadstar (Michelin)',
-    location: 'Sri Lanka',
-    period: 'Jun – Dec 2017',
-    responsibilities: [
-      'Performed NDT techniques (PT, UT, RT) and failure analysis on wheels and assemblies',
-      'Evaluated weldments for wheels and components for quality standards',
-    ],
-  },
-];
+import { experiences } from '@/data/experience';
 
 const ExperienceSection = () => {
   return (
@@ -72,19 +17,27 @@ const ExperienceSection = () => {
       <div className="space-y-0 mt-8">
         {experiences.map((exp, index) => (
           <div 
-            key={index} 
+            key={exp.id}
             className="timeline-item animate-fade-up"
             style={{ animationDelay: `${index * 0.1}s` }}
           >
-            <div className="glass-card ml-4">
+            <div className="glass-card ml-0 sm:ml-4 p-4 sm:p-6">
               <div className="flex flex-wrap items-start justify-between gap-4 mb-4">
                 <div>
                   <h3 className="text-xl font-semibold text-foreground">{exp.title}</h3>
-                  <p className="text-primary font-medium">{exp.company}</p>
+                  <p className="text-primary font-medium">{exp.organization}</p>
+                  {exp.group && (
+                    <p className="mt-1 text-sm text-muted-foreground">
+                      <a className="underline underline-offset-4 hover:text-primary" href={exp.group.url}>
+                        {exp.group.name}
+                      </a>
+                      {' · '}{exp.group.institute}
+                    </p>
+                  )}
                 </div>
-                <div className="text-right">
+                <div className="sm:text-right">
                   <p className="text-sm text-muted-foreground">{exp.period}</p>
-                  <p className="text-sm text-muted-foreground flex items-center gap-1 justify-end">
+                  <p className="text-sm text-muted-foreground flex items-center gap-1 sm:justify-end">
                     <MapPin size={12} />
                     {exp.location}
                   </p>
@@ -92,7 +45,7 @@ const ExperienceSection = () => {
               </div>
               
               <ul className="space-y-2">
-                {exp.responsibilities.map((resp, i) => (
+                {exp.highlights.slice(0, 3).map((resp, i) => (
                   <li key={i} className="flex items-start gap-2 text-sm text-foreground/80">
                     <span className="text-primary mt-1.5">•</span>
                     {resp}

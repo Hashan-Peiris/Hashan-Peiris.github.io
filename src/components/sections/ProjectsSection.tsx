@@ -40,14 +40,14 @@ const projects = [
   },
   {
     title: 'One More Calculation',
-    description: 'Use one simulated DFT calculation to pick the lowest-energy structure. See why two models with the same average error rank the synthetic data differently.',
+    description: 'Two models disagree about which crystal has the lowest energy. Check one prediction, then make your pick.',
     category: 'Interactive Demos',
     tags: ['Scientific ML', 'DFT', 'Model Validation'],
     href: '/demos/one-more-calculation/',
   },
   {
     title: 'Crystal Keys',
-    description: 'Change one mass in a chain of eight linked by springs. Watch each vibration mode and compare the notes by ear to find the pitch that shifts the most.',
+    description: 'Hear how changing the mass of one atom shifts the pitch of a vibrating chain. Can you find a note that stays the same?',
     category: 'Interactive Demos',
     tags: ['Lattice Dynamics', 'Normal Modes', 'Audio'],
     href: '/demos/crystal-keys/',

@@ -3,6 +3,7 @@ export interface Experience {
   id: string;
   title: string;
   organization: string;
+  group?: { name: string; url: string; institute: string };
   location: string;
   period: string;
   type: "research" | "teaching" | "industry";
@@ -11,11 +12,29 @@ export interface Experience {
 
 export const experiences: Experience[] = [
   {
+    id: "postdoc-hopkins",
+    title: "Postdoctoral Fellow",
+    organization: "Johns Hopkins University",
+    group: {
+      name: "Entropy for Energy Laboratory",
+      url: "https://entropy4energy.ai/team",
+      institute: "Ralph O’Connor Sustainable Energy Institute",
+    },
+    location: "Baltimore, MD, USA",
+    period: "Mar 2026 – Present",
+    type: "research",
+    highlights: [
+      "Use density functional theory to study how atomic disorder affects the stability of multicomponent alloys and oxides",
+      "Develop and validate AFLOW workflows for molecular dynamics simulations and calculations of elastic and thermal properties",
+      "Benchmark machine-learned interatomic potentials for predicting atomic forces and crystal vibrations",
+    ],
+  },
+  {
     id: "gra-binghamton",
     title: "Graduate Research Assistant",
     organization: "Binghamton University",
     location: "NY, USA",
-    period: "Dec 2022 – Present",
+    period: "Dec 2022 – Mar 2026",
     type: "research",
     highlights: [
       "Modeled chemical activity on Ni/Co-rich interfaces of NMC-811 cathodes using DFT and AIMD simulations",
