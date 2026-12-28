@@ -3,13 +3,6 @@ import { ArrowRight, FolderOpen } from 'lucide-react';
 
 const projects = [
   {
-    title: 'Crystal Keys',
-    description: 'Adjust one mass in a chain of eight. Watch each vibration mode and listen for the biggest change in pitch.',
-    category: 'Interactive Demos',
-    tags: ['Lattice Dynamics', 'Normal Modes', 'Web Audio'],
-    href: '/demos/crystal-keys/',
-  },
-  {
     title: 'NMC-811 Cathode Interface Modeling',
     description: 'Modeled chemical activity on Ni/Co-rich interfaces of NMC-811 cathodes using DFT and AIMD simulations. Research published in Cell Reports Physical Science.',
     category: 'Battery Research',
@@ -44,6 +37,20 @@ const projects = [
     description: 'Developed a predictive model for API 5L Grade B steel degradation in wet sour environments using SEM/EDS analysis.',
     category: 'Failure Analysis',
     tags: ['Corrosion', 'Steel', 'SEM', 'Prediction'],
+  },
+  {
+    title: 'One More Calculation',
+    description: 'Use one simulated DFT calculation to pick the lowest-energy structure. See why two models with the same average error rank the synthetic data differently.',
+    category: 'Interactive Demos',
+    tags: ['Scientific ML', 'DFT', 'Model Validation'],
+    href: '/demos/one-more-calculation/',
+  },
+  {
+    title: 'Crystal Keys',
+    description: 'Change one mass in a chain of eight linked by springs. Watch each vibration mode and compare the notes by ear to find the pitch that shifts the most.',
+    category: 'Interactive Demos',
+    tags: ['Lattice Dynamics', 'Normal Modes', 'Audio'],
+    href: '/demos/crystal-keys/',
   },
 ];
 
@@ -114,10 +121,10 @@ const ProjectsSection = () => {
             {project.href && (
               <a
                 href={project.href}
-                className="mt-4 inline-flex items-center gap-1 rounded-sm py-1 text-sm font-medium text-primary hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+                aria-label={`Open demo: ${project.title}`}
+                className="mt-4 inline-flex items-center gap-1 rounded-sm text-sm font-medium text-primary hover:underline focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
               >
-                Open demo<span className="sr-only"> for {project.title}</span>
-                <ArrowRight size={14} aria-hidden="true" />
+                Open demo <ArrowRight size={14} aria-hidden="true" />
               </a>
             )}
           </div>
